@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEVA Ultimate</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+ 
+    <div id="background-image"></div>
+    <div class="overlay"></div>
+
+    
+    <div class="main-content" id="mainContent">
+        
+        <div class="logo-container">
+            <img id="serverLogo" src="img/logo.png" alt="Server Logo">
+        </div>
+
+        <div class="text">
+            <span id="name_top"></span><br>
+            <button data-text="Awesome" class="button">
+                <span id="actual-text"></span>
+                <span id="hover-text" aria-hidden="true"></span>
+            </button>
+        </div>
+        
+       
+        <div class="music-player-container">
+           
+            <div class="music-player">
+                <div class="music-player-content">
+                    <div class="music-info">
+                        <img id="musicCover" src="musics/default-cover.png" alt="Music Cover">
+                        <div class="music-details">
+                            <span id="musicName">NEVA LOAD MUSIC</span>
+                            <span class="music-author">NEVA</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-bar-fill"></div>
+                    </div>
+                    <div class="music-controls">
+                        <button id="prevMusic" class="control-btn" title="Musique précédente">
+                            <i class="fas fa-step-backward"></i>
+                        </button>
+                        <button id="toggleMusic" class="control-btn" title="Lecture/Pause">
+                            <i class="fas fa-pause"></i>
+                        </button>
+                        <button id="nextMusic" class="control-btn" title="Musique suivante">
+                            <i class="fas fa-step-forward"></i>
+                        </button>
+                        <div class="volume-control">
+                            <button id="toggleMute" class="control-btn" title="Activer/Couper le son">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <input type="range" id="volumeSlider" min="0" max="100" value="100">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="playlist-header">
+                    <h3>Playlist</h3>
+                    <div class="playlist-header-buttons">
+                        <button id="togglePlaylistBtn" class="toggle-playlist-btn">
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <button id="addSongBtn" class="add-song-btn" title="Ajouter une chanson">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="playlist-items custom-scroll" id="playlistItems">
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div id="youtube-audio-container" style="position: fixed; bottom: 0; right: 0; width: 10px; height: 10px; z-index: -1;">
+        </div>
+        
+       
+        <div class="social-media-buttons">
+            <a href="#" id="discordButton" class="social-button discord-button" target="_blank">
+                <div class="social-icon-container">
+                    <i class="fab fa-discord social-icon"></i>
+                </div>
+                <span class="social-label">Rejoignez notre Discord</span>
+            </a>
+            <a href="#" id="youtubeButton" class="social-button youtube-button" target="_blank">
+                <div class="social-icon-container">
+                    <i class="fab fa-youtube social-icon"></i>
+                </div>
+                <span class="social-label">Abonnez-vous sur YouTube</span>
+            </a>
+            <a href="#" id="websiteButton" class="social-button website-button" target="_blank">
+                <div class="social-icon-container">
+                    <i class="fas fa-globe social-icon"></i>
+                </div>
+                <span class="social-label">Visitez notre site</span>
+            </a>
+        </div>
+        
+       
+        <div class="accordion-menu">
+       
+            <div class="accordion-section" id="staffSection">
+                <div class="accordion-header">
+                    <div class="header-icon"><i class="fas fa-users"></i></div>
+                    <h2>ÉQUIPE STAFF</h2>
+                    <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="accordion-content">
+                    <div class="staff-grid custom-scroll" id="staffGrid">
+                       
+                    </div>
+                </div>
+            </div>
+            
+          
+            <div class="accordion-section" id="updatesSection">
+                <div class="accordion-header">
+                    <div class="header-icon"><i class="fas fa-newspaper"></i></div>
+                    <h2>MISES À JOUR / ACTUALITÉS</h2>
+                    <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="accordion-content">
+                    <div class="updates-container custom-scroll" id="updatesContainer">
+                       
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-section" id="rulesSection">
+                <div class="accordion-header">
+                    <div class="header-icon"><i class="fas fa-clipboard-list"></i></div>
+                    <h2>RÈGLES DU SERVEUR</h2>
+                    <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="accordion-content">
+                    <div class="rules-container custom-scroll">
+                        <ul id="rulesList" class="custom-scroll">
+                          
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-section" id="serverInfoSection">
+                <div class="accordion-header">
+                    <div class="header-icon"><i class="fas fa-info-circle"></i></div>
+                    <h2>INFORMATIONS DU SERVEUR</h2>
+                    <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="accordion-content">
+                    <div class="server-info custom-scroll" id="serverInfoContainer">
+                       
+                    </div>
+                </div>
+            </div>
+            
+            <div class="accordion-section" id="gallerySection">
+                <div class="accordion-header">
+                    <div class="header-icon"><i class="fas fa-image"></i></div>
+                    <h2>GALERIE</h2>
+                    <div class="toggle-icon"><i class="fas fa-chevron-down"></i></div>
+                </div>
+                <div class="accordion-content">
+                    <div class="gallery-container custom-scroll">
+                        <div class="gallery-slider" id="gallerySlider">
+                         
+                        </div>
+                        <div class="gallery-navigation">
+                            <button id="galleryPrev" class="gallery-nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button id="galleryNext" class="gallery-nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="loading">
+        <span id="progress_text">0%</span>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+    </div>
+
+   
+    <div class="gallery-lightbox" id="galleryLightbox">
+        <div class="lightbox-content">
+            <img id="lightboxImage" src="" alt="Image agrandie">
+            <button class="close-lightbox" id="closeLightbox">&times;</button>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
+
+ 
+    <script src="../config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
